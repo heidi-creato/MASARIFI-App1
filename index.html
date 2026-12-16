@@ -16,7 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
-main{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(140px + env(safe-area-inset-bottom,0px))}
 h1{font-size:22px;margin:8px 0 16px;font-weight:600}h2{font-size:15px;margin:22px 0 10px;color:var(--mute);font-weight:500}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 .row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
@@ -64,22 +64,9 @@ nav button.on{color:var(--ac);font-weight:600}nav svg{width:22px;height:22px;fil
 </nav>
 <script>
 // ===== معلومات التطبيق وسجل التحديثات (يُحدَّث مع كل تعديل: ارفع APP_VERSION وأضف عنصرًا جديدًا أول CHANGELOG) =====
-const APP_VERSION='1.8.0';
-const FEATURES=[
-['قوائم مصاريف غير محدودة بأيقونة ولون ووصف وملاحظات، مع أرشفة وتثبيت ونسخ','Unlimited expense lists with icon, color, description and notes; archive, pin and duplicate'],
-['مصروفات بعملات الدينار العراقي والدولار واليورو بمجاميع مستقلة لكل عملة دون خلط','Expenses in IQD, USD and EUR with a separate total for each currency, never mixed'],
-['حساب بالبريد أو Google مع تشفير بياناتك على جهازك قبل رفعها، ومزامنة تلقائية بين أجهزتك وعمل دون إنترنت','Email or Google account, end-to-end encryption on your device, automatic sync across devices and offline use'],
-['حاسبة الأقساط: جدول دفعات (شهري، أسبوعي، أو فترة تحددها) وتتبع المدفوع والمتبقي وتنبيه بالأقساط المتأخرة','Installments calculator: payment schedule (monthly, weekly or custom), paid/remaining tracking and overdue alerts'],
-['قوائم مهام مع نسبة إنجاز لكل قائمة','To-do lists with a completion percentage for each list'],
-['تقارير ورسوم بيانية (أعمدة وخطوط ودائرة) وتقويم شهري للمصروفات','Reports with charts (bar, line, donut) and a monthly expense calendar'],
-['تصدير PDF وصورة بحجم A4 بثلاثة قوالب لقوائم المصاريف والأقساط والمهام، ومشاركتها مباشرة','A4 PDF and image export in three templates for expense lists, installments and tasks, with direct sharing'],
-['تصدير المصروفات إلى CSV وExcel','Export expenses to CSV and Excel'],
-['نسخ احتياطي مشفّر واستيراد مع منع التكرار','Encrypted backup and import with duplicate prevention'],
-['بحث شامل في القوائم والمصروفات والمهام والأقساط','Global search across lists, expenses, tasks and installments'],
-['ضغط مطوّل على البطاقات لفتح الخيارات والتصدير، وسحب البطاقة لإظهار زر الحذف','Long-press cards for options and export; swipe a card to reveal the delete button'],
-['واجهة عربية وإنجليزية، ووضع فاتح وداكن، وأرقام إنجليزية دائمًا','Arabic and English interface, light and dark modes, always English digits'],
-['إدارة الأجهزة المسجّل دخولك عليها وإمكانية حذف الحساب','Manage the devices you are signed in on, and delete your account']];
+const APP_VERSION='1.8.1';
 const CHANGELOG=[
+{v:'1.8.1',d:'2026-12-16',ar:['إصلاح ظهور الزر العائم فوق عناصر «المزيد» والإعدادات','صفحة «حول» تعرض الآن ميزات آخر إصدار فقط'],en:['Fixed the floating button overlapping the “More” and Settings items','The “About” page now shows only the latest version’s features']},
 {v:'1.8.0',d:'2026-12-16',ar:['إضافة قسم «حول» في المزيد','البحث الشامل في الرئيسية','تصدير المصروفات إلى CSV وExcel','سحب البطاقات لإظهار زر الحذف','دعم App Check لحماية مفتاح Firebase'],en:['Added the “About” section in More','Global search on the Home page','Export expenses to CSV and Excel','Swipe cards to reveal the delete button','App Check support to protect the Firebase key']},
 {v:'1.7.0',ar:['تغيير الشريط السفلي: الرئيسية، مصاريفي، أقساطي، مهامي، المزيد','نقل التقارير والتقويم والإعدادات إلى «المزيد»','ضغط مطوّل على القوائم لعرض الخيارات والتصدير','تصدير PDF وصورة لقوائم المهام','تنبيه وتلوين بالأحمر للأقساط المتأخرة'],en:['New bottom bar: Home, Expenses, Installments, Tasks, More','Reports, calendar and settings moved into “More”','Long-press lists for options and export','PDF and image export for to-do lists','Red alert and highlight for overdue installments']},
 {v:'1.6.0',ar:['حاسبة الأقساط مع جدول الدفعات والمبلغ المتبقي','قوائم المهام مع نسبة الإنجاز','اللغة الإنجليزية','إدارة الأجهزة وحذف الحساب'],en:['Installments calculator with payment schedule and remaining amount','To-do lists with completion percentage','English language','Device management and account deletion']},
@@ -128,7 +115,7 @@ function expRow(e,showList){const l=getList(e.list);return `<div class="card ite
 
 function render(){
 if(PHS.length>3000)PHS=[];const a={set innerHTML(v){$('#app').innerHTML=T(v);wireSwipe();afterRender()}};let h='';
-const gate=FB_READY&&(!USER||!MK||!!V.rk);document.querySelector('nav').style.display=gate?'none':'';document.querySelector('.fab').style.display=(gate||V.tab==='todo'||V.tab==='inst')?'none':'';
+const gate=FB_READY&&(!USER||!MK||!!V.rk);document.querySelector('nav').style.display=gate?'none':'';document.querySelector('.fab').style.display=(gate||!(V.tab==='home'||V.tab==='lists'))?'none':'';
 if(FB_READY&&!AUTHREADY){a.innerHTML='<div class="empty">'+(FBERR?esc(FBERR):'جاري التحميل…')+'</div>';return}
 if(gate){a.innerHTML=!USER?authView():cryptoView();return}
 if(FB_READY&&USER&&MK&&!SYNC.on&&!NOSYNC)startSync();
@@ -774,10 +761,9 @@ else if(k==='todoList'){const l=tlOf(id);if(!l)return;confirmBox('حذف «'+esc
 else if(k==='task'){confirmBox('حذف هذه المهمة؟',()=>{S.tt=S.tt.filter(x=>x.id!==id);save();render()})}}
 });
 // ===== حول =====
-function aboutView(){const en=LANG==='en';
+function aboutView(){const en=LANG==='en',c=CHANGELOG[0];
 return `<div style="text-align:center;margin:8px 0 18px"><img src="${ICON()}" alt="" style="width:92px;height:92px;border-radius:22px"><h1 style="margin:10px 0 2px">${L('مصاريفي - Masarifi','Masarifi')}</h1><div class="mute">${L('الإصدار','Version')} <span class="num">${APP_VERSION}</span></div><div class="mute" style="margin-top:4px">© 2026 SallamiCoding · ${L('جميع الحقوق محفوظة','All rights reserved')}</div></div>
-<h2>${L('ميزات التطبيق','App features')}</h2><div class="card"><ul class="ft">${FEATURES.map(x=>`<li>${en?x[1]:x[0]}</li>`).join('')}</ul></div>
-<h2>${L('سجل التحديثات','Changelog')}</h2>${CHANGELOG.map((c,i)=>`<details class="card" ${i===0?'open':''}><summary><b class="num">${c.v}</b>${c.d?` · <span class="num mute">${fd(c.d)}</span>`:''}</summary><ul class="ft">${(en?c.en:c.ar).map(t=>`<li>${t}</li>`).join('')}</ul></details>`).join('')}`}
+<h2>${L('جديد هذا الإصدار','What’s new in this version')}</h2><div class="card"><div class="mute" style="margin-bottom:6px"><b class="num">${c.v}</b>${c.d?` · <span class="num">${fd(c.d)}</span>`:''}</div><ul class="ft">${(en?c.en:c.ar).map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){V.tab=n.dataset.nav;V.list=null;V.todo=null;V.ip=null;V.gs='';V.arch=false;render();return}const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='lq'){V.q=e.target.value;const p=e.target.selectionStart;render();const x=$('#lq');x.focus();x.setSelectionRange(p,p)}if(i==='eq'){V.eq=e.target.value;const p=e.target.selectionStart;render();const x=$('#eq');x.focus();x.setSelectionRange(p,p)}});
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='lsort'){V.sort=e.target.value;render()}if(i==='esort'){V.esort=e.target.value;render()}if(i==='theme'){S.settings.theme=e.target.value;save();applyTheme()}if(i==='dcur'){S.settings.cur=e.target.value;save()}});
